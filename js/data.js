@@ -61,8 +61,8 @@ function formatNumber(id) {
  * @returns {string}
  */
 function getFrenchName(names) {
-  const frenchNames = names.find(n => n.language === 'fr');
-  return frenchNames ? frenchNames.name : '';
+  const frenchNameObj = names.find(n => n.language === 'fr'); 
+  return frenchNameObj ? frenchNameObj.name : '';
 }
 
 
