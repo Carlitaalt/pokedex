@@ -138,8 +138,15 @@ function normalize(text) {
  * @returns {Pokemon[]}
  */
 function getVisiblePokemons() {
-  // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 2, section « getVisiblePokemons ».
-  return allPokemons;
+  const query = normalize(criteria.query);
+  const result = allPokemons.filter((pokemon) => normalize(pokemon.name).includes(query));
+
+  if(criteria.sort === 'name') {
+    result.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+  } else {
+    result.sort((a, b) => a.id - b.id);
+  }
+  return result;
 }
 
 /** Fourni : affiche la liste selon les critères actuels. */
