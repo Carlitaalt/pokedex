@@ -192,6 +192,15 @@ function setupList() {
     }
     refreshList();
   });
+
+  listElement.addEventListener('click', (event) => {
+    const card = event.target.closest('.card');
+    if(!card) {
+      return;
+    }
+
+    showDetail(Number(card.dataset.id));
+  });
 }
 
 /**
