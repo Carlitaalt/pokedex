@@ -298,19 +298,18 @@ function getStats(rawStats) {
  * @returns {Pokemon}
  */
 function toPokemon(rawPokemon, typesList, abilitiesList) {
-  // TODO ★★ À toi de jouer : remplace chaque valeur vide par l'appel d'une de tes fonctions.
-  // Pourquoi et indices : page de l'étape 1, section « toPokemon ».
+
   return {
     id: rawPokemon.id,
-    number: '', // TODO formatNumber
-    name: '', // TODO getFrenchName
-    types: [], // TODO getTypes
-    height: '', // TODO formatHeight
-    weight: '', // TODO formatWeight
-    abilities: [], // TODO getAbilities
-    description: '', // TODO getDescription
-    image: '', // TODO getImage
-    stats: [], // TODO getStats
+    number: formatNumber(rawPokemon.id), // TODO formatNumber
+    name: getFrenchName(rawPokemon.names), // TODO getFrenchName
+    types: getTypes(rawPokemon.types, typesList), // TODO getTypes
+    height: formatHeight(rawPokemon.height), // TODO formatHeight
+    weight: formatWeight(rawPokemon.weight), // TODO formatWeight
+    abilities: getAbilities(rawPokemon.abilities, abilitiesList), // TODO getAbilities
+    description: getDescription(rawPokemon.flavor_text_entries),
+    image: getImage(rawPokemon.sprites),
+    stats: getStats(rawPokemon.stats),
   };
 }
 
