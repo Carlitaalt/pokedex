@@ -201,6 +201,14 @@ function setupList() {
 
     showDetail(Number(card.dataset.id));
   });
+
+  document.querySelector('#detail-prev').addEventListener('click', () => {
+    showDetail(currentPokemon.id - 1);
+  });
+
+  document.querySelector('#detail-next').addEventListener('click', () => {
+    showDetail(currentPokemon.id + 1);
+  });
 }
 
 /**
