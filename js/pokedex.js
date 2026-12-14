@@ -139,7 +139,8 @@ function normalize(text) {
  */
 function getVisiblePokemons() {
   const query = normalize(criteria.query);
-  const result = allPokemons.filter((pokemon) => normalize(pokemon.name).includes(query));
+  const digits = query.replace('#', '');
+  const result = allPokemons.filter((pokemon) => normalize(pokemon.name).includes(query) || pokemon.number.includes(digits));
 
   if(criteria.sort === 'name') {
     result.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
