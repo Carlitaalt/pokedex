@@ -301,12 +301,12 @@ function toPokemon(rawPokemon, typesList, abilitiesList) {
 
   return {
     id: rawPokemon.id,
-    number: formatNumber(rawPokemon.id), // TODO formatNumber
-    name: getFrenchName(rawPokemon.names), // TODO getFrenchName
-    types: getTypes(rawPokemon.types, typesList), // TODO getTypes
-    height: formatHeight(rawPokemon.height), // TODO formatHeight
-    weight: formatWeight(rawPokemon.weight), // TODO formatWeight
-    abilities: getAbilities(rawPokemon.abilities, abilitiesList), // TODO getAbilities
+    number: formatNumber(rawPokemon.id),
+    name: getFrenchName(rawPokemon.names),
+    types: getTypes(rawPokemon.types, typesList),
+    height: formatHeight(rawPokemon.height),
+    weight: formatWeight(rawPokemon.weight),
+    abilities: getAbilities(rawPokemon.abilities, abilitiesList),
     description: getDescription(rawPokemon.flavor_text_entries),
     image: getImage(rawPokemon.sprites),
     stats: getStats(rawPokemon.stats),
