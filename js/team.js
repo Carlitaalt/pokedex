@@ -28,8 +28,7 @@ let team = [];
  * @returns {boolean}
  */
 function isInTeam(id) {
-  // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 3, section « isInTeam ».
-  return false;
+  return team.includes(id);
 }
 
 /**
@@ -46,8 +45,7 @@ function isInTeam(id) {
  * @param {number} id
  */
 function removeFromTeam(id) {
-  // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 3, section « removeFromTeam ».
-}
+  team = team.filter((memberId) => memberId !== id);}
 
 /**
  * ★★ addToTeam : ajoute un Pokémon à l'équipe, si les règles le permettent.
