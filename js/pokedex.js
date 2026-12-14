@@ -179,6 +179,19 @@ function setupList() {
     criteria.query = event.target.value;
     refreshList();
   });
+
+  sortButton.addEventListener('click', () => {
+    if(criteria.sort === 'number') {
+      criteria.sort = 'name';
+      sortButton.textContent = 'A';
+      sortButton.setAttribute('aria-label', 'Trier par numéro');
+    } else {
+      criteria.sort = 'number';
+      sortButton.textContent = '#';
+      sortButton.setAttribute('aria-label', 'Trier par nom');
+    }
+    refreshList();
+  });
 }
 
 /**
