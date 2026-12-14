@@ -224,7 +224,10 @@ function getTypes(rawTypes, typesList) {
  * @returns {string[]}
  */
 function getAbilities(rawAbilities, abilitiesList) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getTypes et getAbilities ».
+  return rawAbilities.map(rawAbility => {
+    const ability = abilitiesList.find((item) => item.name === rawAbility.ability);
+    return ability ? ability.names.fr : '';
+  });
 }
 
 /**
