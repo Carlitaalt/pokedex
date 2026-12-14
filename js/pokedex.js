@@ -276,15 +276,37 @@ function createStatRow(stat) {
 function showDetail(id) {
   // Fourni : retrouver le Pokémon cliqué, et le garder pour les flèches.
   const pokemon = allPokemons.find((item) => item.id === id);
-  if (!pokemon) {
+  if(!pokemon) {
     return;
   }
   currentPokemon = pokemon;
+  document.querySelector('#detail-name').textContent = pokemon.name;
+  document.querySelector('#detail-number').textContent = '#' + pokemon.number;
+  document.querySelector('#detail-weight').textContent = pokemon.weight;
+  document.querySelector('#detail-height').textContent = pokemon.height;
+  document.querySelector('#detail-description').textContent = pokemon.description;
+    document.querySelector('#detail-abilities').textContent = pokemon.abilities.join('\n');
+  const image = document.querySelector('#detail-image');
+  image.src = pokemon.image;
+  image.alt = pokemon.name;
+  document.querySelector('#view-detail').dataset.type = pokemon.types[0].key;
 
-  // TODO ★★★ À toi de jouer : remplis la fiche avec ce Pokémon (spécification ci-dessus).
-  // Pourquoi, découpage et indices : page de l'étape 2, section « showDetail ».
+  const typesList = document.querySelector('#detail-types');
+  typesList.innerHTML = '';
+  pokemon.types.forEach((type) => {
+    typesList.append(createTypePill(type));
+  });
 
-  // Fourni : le bouton de l'équipe (étape 3), puis l'affichage de la fiche.
+  const statsList = document.querySelector('#detail-stats');
+  statsList.innerHTML = '';
+  pokemon.stats.forEach((stat) => {
+    statsList.append(createStatRow(stat));
+  });
+
+  document.querySelector('#detail-prev').disabled = pokemon.id === 1;
+
+  document.querySelector('#detail-next').disabled = pokemon.id === allPokemons.length;
+
   updateTeamButton(pokemon);
   showView('detail');
 }
