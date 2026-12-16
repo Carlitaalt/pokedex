@@ -25,6 +25,9 @@ services:
 
   app: 
     build: .
+    image:
+      carlitaalt/pokedex:1.0
+    platform: linux/amd64
     ports: 
       - "8080:80"
     environment:
